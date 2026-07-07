@@ -37,11 +37,13 @@ const router = createBrowserRouter([
 
     {
         path:"/student",
-        element: <StudentLayout></StudentLayout>,
+        element: <ProtectedRoute role="student">
+            <StudentLayout></StudentLayout>
+        </ProtectedRoute>,
         children: [
             {
                 path: "dashboard",
-                element:  <ProtectedRoute>
+                element:  <ProtectedRoute role="student">
                     <StudentDashboard></StudentDashboard>
                 </ProtectedRoute>
             }
@@ -50,11 +52,13 @@ const router = createBrowserRouter([
     
     {
         path:"/teacher",
-        element: <TeacherLayout></TeacherLayout>,
+        element: <ProtectedRoute role="teacher">
+             <TeacherLayout></TeacherLayout>
+        </ProtectedRoute>,
         children: [
             {
                 path: "dashboard",
-                element: <ProtectedRoute>
+                element: <ProtectedRoute role="teacher">
                      <TeacherDashboard></TeacherDashboard>
                 </ProtectedRoute>
             }, 
