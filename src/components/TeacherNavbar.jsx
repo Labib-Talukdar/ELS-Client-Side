@@ -1,46 +1,9 @@
-// import React from 'react';
  
-
-// const TeacherNavbar = () => {
-//     return (
-//         <div className='bg-white shadow-sm px-6 py-4 flex justify-between items-center'>
-          
-//           <h1 className='text-2xl font-bold'>
-//             Teacher Navbar
-//           </h1>
-
-//           <div className='flex gap-3'>
-//             <button className='btn btn-circle'>
-//                 🔔
-//             </button>
-//              <img
-//           src="https://i.pravatar.cc/40"
-//           alt=""
-//           className="w-10 h-10 rounded-full"
-//         />
-
-//           </div>
-//         </div>
-//     );
-// };
-
-// export default TeacherNavbar;
-
-
-
-
-
-
-
-
-
-
-
-
 import React from 'react';
 import { useState, useRef, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import Home from '../pages/Home';
 
 const TeacherNavbar = () => {
     const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -85,6 +48,19 @@ const TeacherNavbar = () => {
             <h1 className='text-2xl font-bold'>
                 Teacher Navbar
             </h1>
+           <Link to="/">
+                  <img
+                    src="/src/assets/300635934_398279679056971_302713020694623688_n.png"
+                    alt="MPI Logo"
+                    style={{
+                        width: '40px',
+                        height: '40px',
+                        borderRadius: '50%'
+                    }}/>
+           </Link>
+                
+                  
+                
 
             <div className='flex gap-3 items-center'>
                 <button className='btn btn-circle'>

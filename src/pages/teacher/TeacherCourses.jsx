@@ -1,72 +1,4 @@
-// import React, { useEffect, useState } from "react";
-
-// const TeacherCourses = () => {
-
-//     const [courses,setCourses] = useState([]);
-
-//     useEffect(() => {
-//         fetch("http://localhost:5000/courses"
-//             .then(res => res.json())
-//             .then(data => setCourses(data))
-//         )
-//     }, []);
-
-
-//   return (
-//     <div>
-//        <h1>
-//         All Subjects
-//        </h1>
-//        <div>
-//             {
-//                 courses.map(course => 
-//                     <div key={course._id} className="card bg-base-100 shadow-xl">
-//                         <figure >
-//                             <img src={course.thumbnail} alt=""></img>
-//                         </figure>
-
-//                         <div className="card-body">
-//                             <h2 className="card-title">
-//                                 {course.subjectName}
-//                             </h2>
-
-//                             <p>
-//                                 {course.subjectCode}
-//                             </p>
-//                         </div>
-
-
-//                     </div>
-
-                
-                   
-//                 )
-//             }
-//        </div>
-//     </div>
-//   );
-// };
-
-// export default TeacherCourses;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+ 
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
  
@@ -84,6 +16,45 @@ const TeacherCourses = () => {
       .then(data => setCourses(data));
 
   }, []);
+
+  const handleDelete = async(id) => {
+     
+    const confirmDelete = window.confirm(
+      "Are you sure?"
+    );
+
+    if(!confirmDelete) return;
+
+    const res = await fetch(`http://localhost:5000/courses/${id}`, {
+      method: "DELETE"
+    });
+
+    const data = await res.json();
+
+    if(data.deletedCount > 0) {
+      alert("Delete Successfully");
+
+      const remaining = courses.filter(
+        course => course._id !== id
+      );
+      setCourses(remaining);
+    }
+
+  //   await fetch(`http://localhost:5000/courses/${id}`, {
+  //     method: "DELETE"
+  //   });
+
+  //   const data = await res.json();
+
+  //   if(data.deletedCount > 0) {
+  //     const remaining = courses.filter(
+  //       courses => course._id !== id
+  //     );
+  //     setCourses(remaining)
+  //   }
+  }
+
+
 
   return (
     <div>
@@ -124,7 +95,11 @@ const TeacherCourses = () => {
                         Manage
                     </button>
                 </Link>
-
+                <Link to={`/teacher/courses/edit/${course._id}`}>
+                  <button className="btn btn-warning">Edit Course</button>
+                </Link>
+                 <button onClick={() => handleDelete(course._id)}>Delete</button>
+                
               </div>
 
             </div>
@@ -138,4 +113,4 @@ const TeacherCourses = () => {
   );
 };
 
-export default TeacherCourses;
+export default TeacherCourses

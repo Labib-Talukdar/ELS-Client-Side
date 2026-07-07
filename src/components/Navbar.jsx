@@ -1,35 +1,14 @@
-// import React from 'react';
-// import { Link } from 'react-router';
-
-// const Navbar = () => {
-//     return (
-
-//       <div>
-//         <div>
-
-//         </div>
-//           <div>
-//             <nav>
-//                  <Link to="/">Home</Link>
-//                  <Link to="about">About</Link>
-//                  <Link to="courses">Courses</Link>
-//                  <Link to="content">Content</Link>
-//             </nav>
-//         </div>
-//       </div>
-//     );
-// };
-
-// export default Navbar;
-
-
-
-
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 const Navbar = () => {
+
+    const {user} = useAuth();
+
+
+    
     return (
         <nav style={{display: 'flex',justifyContent: 'space-between',alignItems: 'center',padding: '15px 40px',borderBottom: '1px solid #ddd'}}>
             {/* Left Side */}
@@ -72,7 +51,24 @@ const Navbar = () => {
                     gap: '15px'
                 }}
             >
-                <Link to="/login" className='font-bold'>Login</Link>
+                
+
+                {
+                    user ? (
+                        <Link to={user.role === "teacher" 
+                            ? "/teacher/dashboard"
+                            :"/student/dashboard"
+                        }
+                        className='font-bold'
+                        >
+                            Dashboard
+                        </Link>
+                    ): (
+                        <Link to="/login" className='font-bold'>Login</Link>
+                    )
+                }
+
+                
 
                 <Link
                     to="/get-started"

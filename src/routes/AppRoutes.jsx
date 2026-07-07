@@ -66,6 +66,7 @@ import AddCourse from "../pages/teacher/AddCourses";
 import CourseDetails from "../pages/teacher/CourseDetails";
 import AddVideo from "../pages/teacher/AddVideo";
 import WatchVideo from "../pages/teacher/WatchVideo";
+import EditCourses from "../pages/teacher/EditCourses";
 
 const router = createBrowserRouter([
     {
@@ -123,6 +124,10 @@ const router = createBrowserRouter([
            {
             path: "courses/:id",
             element: <CourseDetails></CourseDetails>
+           },
+           {
+            path: "courses/edit/:id",
+            element: <EditCourses></EditCourses>
            },
            {
                 path: "courses/:id/add-video", 
