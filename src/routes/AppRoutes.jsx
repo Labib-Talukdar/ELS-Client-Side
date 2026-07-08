@@ -37,24 +37,24 @@ const router = createBrowserRouter([
 
     {
         path:"/student",
-        element: <ProtectedRoute role="student">
+        element:  
             <StudentLayout></StudentLayout>
-        </ProtectedRoute>,
+         ,
         children: [
             {
                 path: "dashboard",
-                element:  <ProtectedRoute role="student">
+                element:   
                     <StudentDashboard></StudentDashboard>
-                </ProtectedRoute>
+                
             }
         ]
     }, 
     
     {
         path:"/teacher",
-        element: <ProtectedRoute role="teacher">
+        element:  
              <TeacherLayout></TeacherLayout>
-        </ProtectedRoute>,
+        ,
         children: [
             {
                 path: "dashboard",
